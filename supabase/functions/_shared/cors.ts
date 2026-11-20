@@ -2,11 +2,16 @@ const LOCALHOST_ORIGINS = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ];
+const PRODUCTION_ORIGINS = [
+  "https://crossdoc.live",
+  "https://www.crossdoc.live",
+  "https://crossdoc.jomin.dev",
+];
 
 export function getAllowedOrigins(): Set<string> {
   const configuredOrigins = Deno.env.get("CORS_ALLOWED_ORIGINS") ?? "";
   return new Set(
-    [...LOCALHOST_ORIGINS, ...configuredOrigins.split(",")]
+    [...LOCALHOST_ORIGINS, ...PRODUCTION_ORIGINS, ...configuredOrigins.split(",")]
       .map((origin) => origin.trim())
       .filter(Boolean),
   );
